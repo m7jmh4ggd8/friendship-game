@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Остров дружбы — Большой квест</title>
+<style>
+body{
+ margin:0;
+ font-family:"Comic Sans MS", Arial;
+ background:linear-gradient(#6ec6ff,#eaffc7);
+ text-align:center;
+ overflow:hidden;
+}
+h1{margin-top:10px;}
+
+#game{
+ position:relative;
+ width:100%;
+ height:380px;
+ background:linear-gradient(#9be7ff,#7cff9f);
+ border-top:6px solid #4caf50;
+}
+
+.hero{
+ position:absolute;
+ font-size:75px;
+ left:10px;
+ bottom:20px;
+ transition:left 1s;
+}
+
+.friend{
+ position:absolute;
+ font-size:70px;
+ bottom:20px;
+ transition:.5s;
+}
+
+.happy{transform:scale(1.3) rotate(10deg);}
+
+button{
+ margin:20px;
+ padding:18px 35px;
+ font-size:24px;
+ border:none;
+ border-radius:30px;
+ background:#ffd54f;
+ cursor:pointer;
+}
+
+#text{font-size:26px;margin-top:10px;}
+</style>
+</head>
+<body>
+
+<h1>🏝️ Остров дружбы — Большой квест</h1>
+
+<div id="game">
+<div class="hero" id="hero">🧑</div>
+</div>
+
+<p id="text">Начни путешествие по острову!</p>
+<button onclick="next()">Идти дальше</button>
+
+<script>
+let step=0;
+const hero=document.getElementById("hero");
+const text=document.getElementById("text");
+const game=document.getElementById("game");
+
+const events=[
+"Ты утешил грустного друга 🤗",
+"Ты помог подняться 💪",
+"Ты поделился игрушкой 🧸",
+"Ты поддержал перед выступлением 👏",
+"Ты помог убрать класс 🧹",
+"Ты сохранил секрет 🤫",
+"Ты уступил место 🌟",
+"Ты сказал добрые слова 💛",
+"Ты пригласил играть 🎈",
+"Ты поддержал в трудный момент 🌈",
+"Ты помог собрать пазл 🧩",
+"Ты пожелал спокойной ночи 🌙"
+];
+
+function pleasant(freq){
+ const ctx=new AudioContext();
+ const o=ctx.createOscillator();
+ const g=ctx.createGain();
+ o.type="sine";
+ o.frequency.value=freq;
+ g.gain.value=0.08;
+ o.connect(g);
+ g.connect(ctx.destination);
+ o.start();
+ setTimeout(()=>o.stop(),250);
+}
+
+function next(){
+ if(step<events.length){
+   step++;
+   hero.style.left=(step*7)+"%";
+   pleasant(600+step*30);
+
+   const f=document.createElement("div");
+   f.className="friend happy";
+   f.style.left=(step*7)+"%";
+   f.textContent="😊";
+   game.appendChild(f);
+
+   text.textContent=events[step-1];
+   setTimeout(()=>f.remove(),900);
+ }else{
+   pleasant(900);
+   text.textContent="🎉 Ты прошёл весь остров! Все друзья счастливы!";
+ }
+}
+</script>
+</body>
+</html>
